@@ -661,14 +661,14 @@ export const LOCATIONS = [
         "monster": "Scout",
         "tokens": [
           {
-            "name": "Bågskytt (västra tornet)",
+            "name": "Bågskytt västra tornet",
             "cell": [
               20,
               4
             ]
           },
           {
-            "name": "Bågskytt (östra tornet)",
+            "name": "Bågskytt östra tornet",
             "cell": [
               29,
               4
