@@ -230,7 +230,7 @@ export const LOCATIONS = [
       },
       {
         area: "G Madam Evas tält",
-        note: "Det stora tältet vid sjön. Madam Eva läser tarokka-korten (kapitel 1). Ger aldrig hjälp och ber aldrig om någon. Sökning i tält/vagn: slå på bokens skattabell.",
+        note: "Det stora tältet vid sjön. VI KÖR INGEN TAROKKA: Madam Eva berättar i stället en dröm hon haft (texten finns i spelguiden, avsnittet Skatterna). Resultat: Tome of Strahd hos Vladimir i Argynvostholt (Q36), Holy Symbol i audienssalen K25, Sunsword i krypta 31 (K84), allierad Stella Wachter (Vallaki N4n), slutstrid vid utsiktsplatsen K6. Ger aldrig hjälp och ber aldrig om någon. Sökning i tält/vagn: slå på bokens skattabell.",
         monster: "Madam Eva",
         tokens: [{ name: "Madam Eva", cell: [24, 6] }],
       },
@@ -450,7 +450,7 @@ export const LOCATIONS = [
       },
       {
         area: "N4n Stellas rum",
-        note: "Stella Wachter (Commoner) – inlåst, tror att hon är en katt (efter Strahds charm).",
+        note: "Stella Wachter (Commoner) – inlåst, tror att hon är en katt (efter Strahds charm). STRAHDS FIENDE (slumpad 2026-12-03): botas hennes vansinne (t.ex. greater restoration eller remove curse) blir hon gruppens allierade och följer med till Castle Ravenloft. Innan dess ger hon ingen hjälp.",
         monster: "Commoner",
         tokens: [{ name: "Stella Wachter (Commoner)", cell: [12, 8] }],
       },
@@ -2766,7 +2766,7 @@ export const LOCATIONS = [
       },
       {
         "area": "Q36 Vladimir Horngaard",
-        "note": "Ersättningskarta: rummet till höger. Vladimir sitter vid kaminen. Han vill INTE att Strahd dör (då slutar hans plåga) – han vill att Strahd lider. Första gången han tar skada dyker sex phantom warriors upp (dolda tokens nedan – visa då).",
+        "note": "Ersättningskarta: rummet till höger. Vladimir sitter vid kaminen. Han vill INTE att Strahd dör (då slutar hans plåga) – han vill att Strahd lider. Första gången han tar skada dyker sex phantom warriors upp (dolda tokens nedan – visa då). SKATT (slumpad 2026-12-03): Vladimir har Tome of Strahd.",
         "monster": "Vladimir Horngaard",
         "tokens": [
           {
@@ -3248,6 +3248,60 @@ export const LOCATIONS = [
             ]
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "ravenloft-k25",
+    "title": "Castle Ravenloft – audienssalen (K25)",
+    "mapHint": "K25 RAVENLOFT",
+    "map": {
+      "width": 3840,
+      "height": 2160,
+      "cell": 240
+    },
+    "groups": [
+      {
+        "area": "K25 Holy Symbol of Ravenkind",
+        "note": "SKATT (slumpad 2026-12-03): Holy Symbol of Ravenkind är gömd här. Välj själv var i salen den ligger. Inga fasta monster på den här platsen.",
+        "monster": "",
+        "tokens": []
+      }
+    ]
+  },
+  {
+    "id": "ravenloft-k84",
+    "title": "Castle Ravenloft – kryptorna (K84)",
+    "mapHint": "K84 RAVENLOFT",
+    "map": {
+      "width": 3840,
+      "height": 2160,
+      "cell": 80
+    },
+    "groups": [
+      {
+        "area": "K84 krypta 31 – Sunsword",
+        "note": "SKATT (slumpad 2026-12-03): Sunsword (den lösa svärdsfästet) ligger i krypta 31. Kryptornas egna invånare och fällor följer boken – lägg ut dem med Placera valfritt monster vid behov.",
+        "monster": "",
+        "tokens": []
+      }
+    ]
+  },
+  {
+    "id": "ravenloft-k6",
+    "title": "Castle Ravenloft – utsiktsplatsen (K6)",
+    "mapHint": "K6 RAVENLOFT",
+    "map": {
+      "width": 3840,
+      "height": 2160,
+      "cell": 120
+    },
+    "groups": [
+      {
+        "area": "K6 Slutstriden",
+        "note": "STRAHDS PLATS (slumpad 2026-12-03): här möter Strahd gruppen i slutstriden. Lägg ut honom (och ev. följe) med Placera valfritt monster när det är dags.",
+        "monster": "",
+        "tokens": []
       }
     ]
   },

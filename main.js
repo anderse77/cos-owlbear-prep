@@ -1,8 +1,8 @@
 import OBR, { buildImage, buildLabel, buildPath, buildShape } from "https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.1.0/+esm";
-import { MONSTERS, LOCATIONS } from "./locations.js?v=181";
-import { PLAYERS, PLAYERS_UPDATED } from "./players.js?v=181";
-import { DAY, NIGHT, HOUSES, ENCOUNTER_RULES } from "./encounters.js?v=181";
-import { PLACES, travel, OVERVIEW, bookToOverview, PX_PER_MILE_OVERVIEW, MPH, ROAD_FACTOR } from "./explore.js?v=181";
+import { MONSTERS, LOCATIONS } from "./locations.js?v=182";
+import { PLAYERS, PLAYERS_UPDATED } from "./players.js?v=182";
+import { DAY, NIGHT, HOUSES, ENCOUNTER_RULES } from "./encounters.js?v=182";
+import { PLACES, travel, OVERVIEW, bookToOverview, PX_PER_MILE_OVERVIEW, MPH, ROAD_FACTOR } from "./explore.js?v=182";
 
 const ID = "com.anderse77.cos-prep";
 const TOKENS_KEY = `${ID}/tokens`; // rummets metadata: monsternamn -> bild
@@ -189,7 +189,8 @@ async function autoSelectLocation() {
   try {
     const maps = await OBR.scene.items.getItems((i) => i.layer === "MAP");
     const names = maps.map((m) => (m.name || "").toUpperCase());
-    const loc = LOCATIONS.find((l) => l.mapHint && names.some((n) => n.includes(l.mapHint)));
+    // Längsta matchande mapHint vinner (så att "K62 RAVENLOFT" går före Death House-platsen "B1").
+    const loc = LOCATIONS.filter((l) => l.mapHint && names.some((n) => n.includes(l.mapHint))).sort((a, b) => b.mapHint.length - a.mapHint.length)[0];
     if (loc && $("#location").value !== loc.id) {
       $("#location").value = loc.id;
       log(`Scenen passar platsen "${loc.title}" – vald automatiskt.`, "ok");
@@ -209,7 +210,7 @@ function renderLocation() {
   loc.groups.forEach((g) => {
     const d = document.createElement("div");
     d.className = "group";
-    d.innerHTML = `<b>${g.area}</b>: ${g.tokens.length} × ${g.monster}<div class="note">${g.note}</div>`;
+    d.innerHTML = g.tokens.length ? `<b>${g.area}</b>: ${g.tokens.length} × ${g.monster}<div class="note">${g.note}</div>` : `<b>${g.area}</b><div class="note">${g.note}</div>`;
     box.appendChild(d);
   });
   refreshPlacedCount();
@@ -242,7 +243,7 @@ async function place() {
       log(`Det finns redan ${existing.length} monster från "${loc.title}". Ta bort dem först för att undvika dubbletter.`, "warn");
       return;
     }
-    if (!(await ensureImages([...new Set(loc.groups.map((g) => g.monster))]))) return;
+    if (!(await ensureImages([...new Set(loc.groups.filter((g) => g.tokens.length).map((g) => g.monster))]))) return;
     const map = await findMap();
     if (!map) { log("Hittar ingen karta i scenen.", "warn"); return; }
     if (map.rotation) { log("Kartan är roterad – stöds inte. Sätt rotationen till 0.", "warn"); return; }
@@ -258,6 +259,7 @@ async function place() {
 
     const items = [];
     for (const g of loc.groups) {
+      if (!g.tokens.length) continue; // bara anteckning, inga monster
       const m = MONSTERS[g.monster];
       const t = tokenMap[g.monster];
       const gmg = await gmgMetadata(g.monster);
